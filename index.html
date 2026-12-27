@@ -63,6 +63,8 @@
 </section>
 </div></main>
 <script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyOH41MZ6KPuhz4kTDzFtjBfzaB7N-r6MGRqiApUYjWP3XDDFWMTV-nO1460Zae2HEDfw/exec';
+
 const card=document.getElementById('card');
 const yes=document.getElementById('yes-button');
 const no=document.getElementById('no-button');
@@ -118,14 +120,41 @@ document.getElementById('location-options').addEventListener('click',event=>{
  state.location=option.dataset.value;show('contact');
 });
 contact.addEventListener('input',()=>send.disabled=!contact.value.trim());
+
 document.getElementById('contact-form').addEventListener('submit',event=>{
- event.preventDefault();if(!contact.value.trim()){contact.focus();return;}
- document.getElementById('summary-type').textContent=state.type;
- document.getElementById('summary-icon').textContent=state.icon;
- document.getElementById('summary-location').textContent=state.location;
- document.getElementById('summary-contact').textContent=contact.value.trim();
- show('summary');
+ event.preventDefault();
+ if(!contact.value.trim()){contact.focus();return;}
+
+ const originalText=send.textContent;
+ send.disabled=true;
+ send.textContent='Sending...';
+
+ const formData=new FormData();
+ formData.append('type',state.type);
+ formData.append('location',state.location);
+ formData.append('icon',state.icon);
+ formData.append('attempts',state.attempts);
+ formData.append('contact',contact.value.trim());
+ formData.append('timestamp',new Date().toISOString());
+
+ fetch(SCRIPT_URL,{method:'POST',body:formData})
+  .then(()=>{
+   document.getElementById('summary-type').textContent=state.type;
+   document.getElementById('summary-icon').textContent=state.icon;
+   document.getElementById('summary-location').textContent=state.location;
+   document.getElementById('summary-contact').textContent=contact.value.trim();
+   show('summary');
+  })
+  .catch(error=>{
+   console.error('Error:',error);
+   alert('Something went wrong saving your answer. Please try again!');
+  })
+  .finally(()=>{
+   send.disabled=false;
+   send.textContent=originalText;
+  });
 });
+
 document.getElementById('restart').addEventListener('click',()=>{
  clearTimeout(celebrationTimer);state.type='';state.location='';state.icon='';state.attempts=0;
  document.getElementById('contact-form').reset();send.disabled=true;
