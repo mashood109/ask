@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff5f7">
+<title>Crush Confession</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;overflow-x:hidden;background:radial-gradient(ellipse at 22% 75%,#fffbea 0,transparent 55%),radial-gradient(ellipse at 80% 38%,#fff0f5 0,transparent 60%),#fff7f8;font-family:Arial,sans-serif;color:#834352}main{width:100%;padding:65px 20px;display:grid;place-items:center}.card{position:relative;width:min(100%,400px);padding:32px;border:1px solid #fff9;border-radius:22px;background:#ffffffd9;box-shadow:0 16px 30px #65504918;text-align:center;transition:width .3s;isolation:isolate}.card.wide{width:min(100%,600px)}.card.question{width:min(100%,480px);padding:65px 28px 28px}.screen{animation:appear .4s ease both}[hidden]{display:none!important}.badge{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 20px;border-radius:50%;background:#fff0f4;color:#ce6b8b}.badge svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.question .badge{position:absolute;top:-100px;left:calc(50% - 43px);width:86px;height:86px;background:#e7377d;border:5px solid #fff5f7;color:white;font-size:48px;box-shadow:0 6px 16px #de2e7815}.question .badge svg{width:42px;height:42px;fill:white;stroke:white}h1,h2{margin:0 0 12px;font-size:24px;line-height:1.3;letter-spacing:-.5px}h1:focus,h2:focus{outline:none}.question h2{font-size:30px;font-weight:800;color:#ba2d65}p{margin:0;color:#b07a89;font-size:14px;line-height:1.7}.intro-copy{max-width:310px;margin:auto}.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(110deg,#fc416f,#ec3c9f);color:#fff;border:0;border-radius:999px;min-height:48px;padding:12px 27px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 12px #f2437b22}.intro .primary{margin-top:26px}.primary svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}button,input{font-family:inherit}button{touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid #dc5b91;outline-offset:4px}button{transition:background .2s,transform .2s,box-shadow .2s}button:hover{filter:brightness(1.025)}.answers{position:relative;display:flex;justify-content:center;align-items:center;gap:18px;margin-top:50px;min-height:85px}.answer{border:0;border-radius:12px;min-height:54px;min-width:110px;padding:15px 24px;font-size:18px;font-weight:700;cursor:pointer}#yes-button{background:#09cf46;color:white;box-shadow:0 7px 16px #17cf4330;z-index:2}#no-button{background:#f8e6ec;color:#b83b66;z-index:3;font-size:15px;max-width:190px}.hint{font-size:12px;font-style:italic;min-height:22px;margin-top:20px;color:#b6a0a6}.celebration-hearts{display:flex;justify-content:center;gap:14px;font-size:51px;line-height:1;margin:3px 0 22px;color:#ec4899}.celebration-hearts span:nth-child(2){color:#f25b66}.celebration h2{font-size:44px;font-weight:800;background:linear-gradient(90deg,#ed4898,#9635d6);background-clip:text;color:transparent;margin-bottom:14px}.celebration .happy{color:#333;font-size:17px}.celebration .date{font-size:17px;color:#cf6687;margin-top:5px}.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}.locations{grid-template-columns:repeat(2,minmax(0,1fr))}.option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:112px;padding:16px 8px;background:#f7f5f4;border:2px solid transparent;border-radius:12px;color:#82515d;font-size:13px;font-weight:600;cursor:pointer}.option .emoji{font-size:28px;line-height:1.3}.option:hover,.option:focus-visible{background:#fcebf2;border-color:#e7b8cf;transform:translateY(-2px)}.contact-form{display:grid;gap:14px;margin-top:24px}.contact-form input{width:100%;min-height:52px;padding:14px 16px;border:1px solid #d9c6ce;border-radius:10px;background:#ffffffb0;font-size:15px;color:#734050}.contact-form .primary{border-radius:10px;width:100%}.primary:disabled{opacity:.45;cursor:default;box-shadow:none}.summary{width:min(100%,530px);padding:36px 40px}.summary .badge{background:#e0f8ec;color:#25b975;width:70px;height:70px}.summary .badge svg{width:35px;height:35px}.summary h2{color:#29b777;font-size:34px;margin-bottom:28px}.details{display:grid;gap:17px;margin:0;text-align:left;padding:0 12px}.detail{display:grid;grid-template-columns:24px 1fr;gap:12px}.detail-icon{font-size:18px}.details dt{font-weight:700;font-size:13px}.details dd{margin:4px 0 0;font-size:13px;color:#b56883;overflow-wrap:anywhere}.outro{margin-top:30px;padding-top:22px;border-top:1px solid #f3e9ed}.outro p:first-child{color:#393238;font-size:16px}.outro p+p{font-size:12px;margin-top:9px}.restart{background:none;border:0;padding:8px;color:#a18d95;text-decoration:underline;font-size:12px;cursor:pointer;margin-top:18px}.decoration{position:fixed;pointer-events:none;z-index:-1;opacity:.38;font-size:21px;animation:drift 8s ease-in-out infinite alternate}.d1{top:15%;left:12%}.d2{top:22%;right:19%;animation-delay:-3s}.d3{bottom:17%;left:55%;animation-delay:-5s}.d4{top:54%;left:20%;animation-delay:-2s}.d5{bottom:23%;right:12%}.d6{top:33%;left:27%;animation-delay:-4s}.confetti{position:fixed;pointer-events:none;z-index:5;font-size:20px;animation:fall var(--duration) ease-out forwards}svg.symbols{position:absolute;width:0;height:0;overflow:hidden}@keyframes drift{to{transform:translateY(-20px) rotate(15deg)}}@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}@keyframes fall{from{transform:translate(0,-15px) rotate(0);opacity:1}to{transform:translate(var(--x),260px) rotate(260deg);opacity:0}}@media(max-width:480px){.card{padding:28px 22px}.card.question{padding:60px 18px 24px}.question h2{font-size:26px}.option{min-height:100px;font-size:12px;padding-inline:4px}.options{gap:8px}.summary{padding:30px 24px}.celebration h2{font-size:38px}.answer{min-width:96px;padding-inline:18px}.answers{gap:12px}.celebration .happy{font-size:15px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true"><defs>
+<symbol id="sparkles" viewBox="0 0 24 24"><path d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6Z M20 2v4 M18 4h4"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 11h16"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="message" viewBox="0 0 24 24"><path d="M21 11.5A9 9 0 0 1 12 21a10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4.5Z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L20 5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z M11 13 22 2"/></symbol>
+</defs></svg>
+<span class="decoration d1" aria-hidden="true">✨</span><span class="decoration d2" aria-hidden="true">🌸</span><span class="decoration d3" aria-hidden="true">✨</span><span class="decoration d4" aria-hidden="true">🌸</span><span class="decoration d5" aria-hidden="true">♡</span><span class="decoration d6" aria-hidden="true">✨</span>
+<main><div class="card" id="card">
+<section class="screen intro" data-step="intro" aria-labelledby="intro-title">
+<div class="badge" aria-hidden="true"><svg><use href="#sparkles"/></svg></div>
+<h1 id="intro-title" tabindex="-1">Hey there!</h1><p class="intro-copy">I've been wanting to tell you something for a while now... but I'm a bit shy.</p>
+<button class="primary" id="begin" type="button">What is it? <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+</section>
+<section class="screen" data-step="question" aria-labelledby="question-title" hidden>
+<div class="badge" aria-hidden="true"><svg><use href="#heart"/></svg></div><h2 id="question-title" tabindex="-1">Will you go out with me?</h2><p>(I promise to buy you snacks 🍪)</p>
+<div class="answers"><button class="answer" id="yes-button" type="button">Yes 💖</button><button class="answer" id="no-button" type="button">No</button></div><p class="hint" id="hint" role="status"></p>
+</section>
+<section class="screen celebration" data-step="celebration" aria-labelledby="celebration-title" hidden>
+<div class="celebration-hearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div><h2 id="celebration-title" tabindex="-1">YAAAAY!!!</h2><p class="happy">You just made me the happiest person alive!</p><p class="date">It's a date! 🥂</p>
+</section>
+<section class="screen" data-step="type" aria-labelledby="type-title" hidden>
+<div class="badge" aria-hidden="true"><svg><use href="#calendar"/></svg></div><h2 id="type-title" tabindex="-1">What kind of date?</h2><p>Pick something you'd enjoy!</p>
+<div class="options" id="date-options">
+<button class="option" type="button" data-value="Coffee Date"><span class="emoji" aria-hidden="true">☕</span>Coffee Date</button>
+<button class="option" type="button" data-value="Dinner Date"><span class="emoji" aria-hidden="true">🍴</span>Dinner Date</button>
+<button class="option" type="button" data-value="Movie Night"><span class="emoji" aria-hidden="true">🎬</span>Movie Night</button>
+<button class="option" type="button" data-value="Museum/Gallery"><span class="emoji" aria-hidden="true">🎨</span>Museum/Gallery</button>
+<button class="option" type="button" data-value="Nature Walk"><span class="emoji" aria-hidden="true">🏞️</span>Nature Walk</button>
+<button class="option" type="button" data-value="Gaming Session"><span class="emoji" aria-hidden="true">🎮</span>Gaming Session</button>
+</div></section>
+<section class="screen" data-step="location" aria-labelledby="location-title" hidden>
+<div class="badge" aria-hidden="true"><svg><use href="#pin"/></svg></div><h2 id="location-title" tabindex="-1">Where should we go?</h2><p>Let's pick the perfect spot!</p>
+<div class="options locations" id="location-options">
+<button class="option" type="button" data-value="Your favorite spot"><span class="emoji" aria-hidden="true">📍</span>Your favorite spot</button>
+<button class="option" type="button" data-value="My favorite spot"><span class="emoji" aria-hidden="true">✨</span>My favorite spot</button>
+<button class="option" type="button" data-value="Surprise me!"><span class="emoji" aria-hidden="true">🎲</span>Surprise me!</button>
+<button class="option" type="button" data-value="We'll decide together"><span class="emoji" aria-hidden="true">🤝</span>We'll decide together</button>
+</div></section>
+<section class="screen" data-step="contact" aria-labelledby="contact-title" hidden>
+<div class="badge" aria-hidden="true"><svg><use href="#message"/></svg></div><h2 id="contact-title" tabindex="-1">How can I reach you?</h2><p>Share your phone number or social media!</p>
+<form class="contact-form" id="contact-form"><input id="contact" name="contact" type="text" required maxlength="200" placeholder="Phone, Instagram, etc..." aria-label="Phone number or social media" autocomplete="off"><button class="primary" id="send-button" type="submit" disabled>Send <svg aria-hidden="true"><use href="#send"/></svg></button></form>
+</section>
+<section class="screen" data-step="summary" aria-labelledby="summary-title" hidden>
+<div class="badge" aria-hidden="true"><svg><use href="#check"/></svg></div><h2 id="summary-title" tabindex="-1">Perfect! 🎉</h2>
+<dl class="details"><div class="detail"><span class="detail-icon" id="summary-icon" aria-hidden="true">☕</span><div><dt>Date Type</dt><dd id="summary-type"></dd></div></div><div class="detail"><span class="detail-icon" aria-hidden="true">🎲</span><div><dt>Location</dt><dd id="summary-location"></dd></div></div><div class="detail"><span class="detail-icon" aria-hidden="true">📱</span><div><dt>Contact</dt><dd id="summary-contact"></dd></div></div></dl>
+<div class="outro"><p>I'll reach out to you soon! 💕</p><p>Can't wait for our date! 🥰</p></div><button class="restart" id="restart" type="button">Start over</button>
+</section>
+</div></main>
+<script>
+const card=document.getElementById('card');
+const yes=document.getElementById('yes-button');
+const no=document.getElementById('no-button');
+const contact=document.getElementById('contact');
+const send=document.getElementById('send-button');
+const state={type:'',location:'',icon:'',attempts:0};
+let celebrationTimer;
+function show(step){
+ document.querySelectorAll('[data-step]').forEach(screen=>screen.hidden=screen.dataset.step!==step);
+ card.className='card'+(['type','location'].includes(step)?' wide':step==='question'?' question':step==='summary'?' summary':'');
+ card.querySelector(`[data-step="${step}"] h1, [data-step="${step}"] h2`)?.focus({preventScroll:true});
+}
+function confetti(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const bounds=card.getBoundingClientRect();
+ for(let i=0;i<42;i++){
+  const piece=document.createElement('span');piece.className='confetti';piece.setAttribute('aria-hidden','true');
+  piece.textContent=['💕','♥','✨','🌸'][i%4];piece.style.color=['#ed4898','#f46c89','#c869d4'][i%3];
+  piece.style.left=`${bounds.left+bounds.width/2}px`;piece.style.top=`${bounds.bottom-35}px`;
+  piece.style.setProperty('--x',`${(Math.random()-.5)*280}px`);piece.style.setProperty('--duration',`${1.5+Math.random()*2}s`);piece.style.animationDelay=`${Math.random()*.8}s`;
+  document.body.appendChild(piece);setTimeout(()=>piece.remove(),4500);
+ }
+}
+document.getElementById('begin').addEventListener('click',()=>show('question'));
+const noMessages=['Are you sure?','Really sure?','Last chance!','You might regret this!','Give it another thought!'];
+function dodge(){
+ state.attempts++;
+ no.textContent=noMessages[Math.min(state.attempts-1,noMessages.length-1)];
+ const scale=Math.min(2.2,1+state.attempts*.2);
+ yes.style.transform=`scale(${scale})`;
+ const bounds=card.getBoundingClientRect();
+ no.style.position='absolute';
+ const maxLeft=Math.max(0,Math.min(bounds.width-no.offsetWidth-8,innerWidth-bounds.left-no.offsetWidth-8));
+ const maxTop=Math.max(0,bounds.height-no.offsetHeight-10);
+ // Keep the playful button inside the card and away from the growing Yes button.
+ no.style.left=`${Math.max(4,maxLeft-((state.attempts%2)*18))}px`;
+ no.style.top=`${state.attempts%2===0?88:Math.max(145,maxTop-35)}px`;
+ card.appendChild(no);
+ document.getElementById('hint').textContent=state.attempts>=4?"Okay, now you're just teasing me":"Hey, stop playing hard to get! 🥺";
+}
+no.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')dodge()});
+no.addEventListener('click',dodge);
+yes.addEventListener('click',()=>{
+ no.hidden=true;show('celebration');confetti();
+ celebrationTimer=setTimeout(()=>show('type'),3000);
+});
+document.getElementById('date-options').addEventListener('click',event=>{
+ const option=event.target.closest('button[data-value]');if(!option)return;
+ state.type=option.dataset.value;state.icon=option.querySelector('.emoji').textContent;show('location');
+});
+document.getElementById('location-options').addEventListener('click',event=>{
+ const option=event.target.closest('button[data-value]');if(!option)return;
+ state.location=option.dataset.value;show('contact');
+});
+contact.addEventListener('input',()=>send.disabled=!contact.value.trim());
+document.getElementById('contact-form').addEventListener('submit',event=>{
+ event.preventDefault();if(!contact.value.trim()){contact.focus();return;}
+ document.getElementById('summary-type').textContent=state.type;
+ document.getElementById('summary-icon').textContent=state.icon;
+ document.getElementById('summary-location').textContent=state.location;
+ document.getElementById('summary-contact').textContent=contact.value.trim();
+ show('summary');
+});
+document.getElementById('restart').addEventListener('click',()=>{
+ clearTimeout(celebrationTimer);state.type='';state.location='';state.icon='';state.attempts=0;
+ document.getElementById('contact-form').reset();send.disabled=true;
+ document.querySelectorAll('.details dd').forEach(element=>element.textContent='');
+ no.textContent='No';no.hidden=false;no.style.cssText='';yes.style.transform='';
+ document.querySelector('.answers').appendChild(no);document.getElementById('hint').textContent='';
+ document.querySelectorAll('.confetti').forEach(element=>element.remove());show('intro');
+});
+</script>
+</body>
+</html>
